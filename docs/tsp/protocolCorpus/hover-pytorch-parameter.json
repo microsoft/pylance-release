@@ -140,98 +140,6 @@
           "arg": {
             "range": {
               "end": {
-                "character": 14,
-                "line": 1064
-              },
-              "start": {
-                "character": 11,
-                "line": 1064
-              }
-            },
-            "uri": "<repoRoot>/packages/pyright/packages/pyright-typeserver/dist/typeshed-fallback/stdlib/builtins.pyi"
-          }
-        },
-        "protocol": "tsp"
-      },
-      {
-        "channel": "pyright-type-server",
-        "direction": "pylance-to-pyright",
-        "jsonrpc": "2.0",
-        "kind": "request",
-        "method": "typeServer/getComputedType",
-        "params": {
-          "arg": {
-            "range": {
-              "end": {
-                "character": 14,
-                "line": 181
-              },
-              "start": {
-                "character": 1,
-                "line": 181
-              }
-            },
-            "uri": "<repoRoot>/packages/pyright/packages/pyright-typeserver/dist/typeshed-fallback/stdlib/builtins.pyi"
-          }
-        },
-        "protocol": "tsp"
-      },
-      {
-        "channel": "pyright-type-server",
-        "direction": "pylance-to-pyright",
-        "jsonrpc": "2.0",
-        "kind": "request",
-        "method": "typeServer/getComputedType",
-        "params": {
-          "arg": {
-            "range": {
-              "end": {
-                "character": 14,
-                "line": 210
-              },
-              "start": {
-                "character": 6,
-                "line": 210
-              }
-            },
-            "uri": "<repoRoot>/packages/pyright/packages/pyright-typeserver/dist/typeshed-fallback/stdlib/typing_extensions.pyi"
-          }
-        },
-        "protocol": "tsp"
-      },
-      {
-        "channel": "pyright-type-server",
-        "direction": "pylance-to-pyright",
-        "jsonrpc": "2.0",
-        "kind": "request",
-        "method": "typeServer/getComputedType",
-        "params": {
-          "arg": {
-            "range": {
-              "end": {
-                "character": 14,
-                "line": 252
-              },
-              "start": {
-                "character": 1,
-                "line": 252
-              }
-            },
-            "uri": "<repoRoot>/packages/pyright/packages/pyright-typeserver/dist/typeshed-fallback/stdlib/builtins.pyi"
-          }
-        },
-        "protocol": "tsp"
-      },
-      {
-        "channel": "pyright-type-server",
-        "direction": "pylance-to-pyright",
-        "jsonrpc": "2.0",
-        "kind": "request",
-        "method": "typeServer/getComputedType",
-        "params": {
-          "arg": {
-            "range": {
-              "end": {
                 "character": 15,
                 "line": 156
               },
@@ -324,29 +232,6 @@
           "arg": {
             "range": {
               "end": {
-                "character": 26,
-                "line": 234
-              },
-              "start": {
-                "character": 23,
-                "line": 234
-              }
-            },
-            "uri": "<repoRoot>/packages/pyright/packages/pyright-typeserver/dist/typeshed-fallback/stdlib/typing_extensions.pyi"
-          }
-        },
-        "protocol": "tsp"
-      },
-      {
-        "channel": "pyright-type-server",
-        "direction": "pylance-to-pyright",
-        "jsonrpc": "2.0",
-        "kind": "request",
-        "method": "typeServer/getComputedType",
-        "params": {
-          "arg": {
-            "range": {
-              "end": {
                 "character": 30,
                 "line": 9
               },
@@ -393,29 +278,6 @@
           "arg": {
             "range": {
               "end": {
-                "character": 34,
-                "line": 234
-              },
-              "start": {
-                "character": 31,
-                "line": 234
-              }
-            },
-            "uri": "<repoRoot>/packages/pyright/packages/pyright-typeserver/dist/typeshed-fallback/stdlib/typing_extensions.pyi"
-          }
-        },
-        "protocol": "tsp"
-      },
-      {
-        "channel": "pyright-type-server",
-        "direction": "pylance-to-pyright",
-        "jsonrpc": "2.0",
-        "kind": "request",
-        "method": "typeServer/getComputedType",
-        "params": {
-          "arg": {
-            "range": {
-              "end": {
                 "character": 35,
                 "line": 5
               },
@@ -439,52 +301,6 @@
           "arg": {
             "range": {
               "end": {
-                "character": 40,
-                "line": 210
-              },
-              "start": {
-                "character": 28,
-                "line": 210
-              }
-            },
-            "uri": "<repoRoot>/packages/pyright/packages/pyright-typeserver/dist/typeshed-fallback/stdlib/typing_extensions.pyi"
-          }
-        },
-        "protocol": "tsp"
-      },
-      {
-        "channel": "pyright-type-server",
-        "direction": "pylance-to-pyright",
-        "jsonrpc": "2.0",
-        "kind": "request",
-        "method": "typeServer/getComputedType",
-        "params": {
-          "arg": {
-            "range": {
-              "end": {
-                "character": 40,
-                "line": 210
-              },
-              "start": {
-                "character": 28,
-                "line": 210
-              }
-            },
-            "uri": "<repoRoot>/packages/pyright/packages/pyright-typeserver/dist/typeshed-fallback/stdlib/typing_extensions.pyi"
-          }
-        },
-        "protocol": "tsp"
-      },
-      {
-        "channel": "pyright-type-server",
-        "direction": "pylance-to-pyright",
-        "jsonrpc": "2.0",
-        "kind": "request",
-        "method": "typeServer/getComputedType",
-        "params": {
-          "arg": {
-            "range": {
-              "end": {
                 "character": 41,
                 "line": 5
               },
@@ -494,29 +310,6 @@
               }
             },
             "uri": "<workspaceRoot>/torch/nn/parameter.pyi"
-          }
-        },
-        "protocol": "tsp"
-      },
-      {
-        "channel": "pyright-type-server",
-        "direction": "pylance-to-pyright",
-        "jsonrpc": "2.0",
-        "kind": "request",
-        "method": "typeServer/getComputedType",
-        "params": {
-          "arg": {
-            "range": {
-              "end": {
-                "character": 6,
-                "line": 1063
-              },
-              "start": {
-                "character": 1,
-                "line": 1063
-              }
-            },
-            "uri": "<repoRoot>/packages/pyright/packages/pyright-typeserver/dist/typeshed-fallback/stdlib/builtins.pyi"
           }
         },
         "protocol": "tsp"
