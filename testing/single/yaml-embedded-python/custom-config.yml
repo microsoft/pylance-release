@@ -1,0 +1,10 @@
+name: Embedded Python editor fixture
+checks:
+  python: |
+    count: int = "three"
+    print(count)
+  shell: |
+    echo "This key is not configured for Python"
+  folded:
+    python: >
+      count: int = "Folded blocks are not projected"
