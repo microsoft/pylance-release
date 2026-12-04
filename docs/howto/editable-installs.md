@@ -140,9 +140,9 @@ If this works but Pylance shows errors, see [How to Fix Unresolved Import Errors
 
 ### Imports Resolve but Auto-Import Completions Are Missing
 
-[`python.analysis.showOnlyDirectDependenciesInAutoImport`](../settings/python_analysis_showOnlyDirectDependenciesInAutoImport.md#editable-installs) can filter out editable packages that are not recognized as direct dependencies, even when their source is in the workspace. This includes Poetry's path-based `.pth` installs. [`full` language server mode](../settings/python_analysis_languageServerMode.md) enables this filter by default.
+When [`python.analysis.enableEditableInstalls`](../settings/python_analysis_enableEditableInstalls.md) is enabled, recognized editable packages with source inside your workspace remain available even with [`python.analysis.showOnlyDirectDependenciesInAutoImport`](../settings/python_analysis_showOnlyDirectDependenciesInAutoImport.md#editable-installs) enabled. This includes Poetry's path-based `.pth` installs. [`full` language server mode](../settings/python_analysis_languageServerMode.md) enables this filter by default.
 
-Explicitly set `python.analysis.showOnlyDirectDependenciesInAutoImport` to `false` to disable the filter while keeping `full` mode. See the linked setting guide for a `settings.json` example and other settings that affect suggestions. This filtering does not prevent `.pth` import resolution or affect the "Add import" code action.
+If the package is still filtered, explicitly set `python.analysis.showOnlyDirectDependenciesInAutoImport` to `false` to disable the filter while keeping `full` mode. See the linked setting guide for a `settings.json` example and other settings that affect suggestions. This filtering does not prevent `.pth` import resolution or affect the "Add import" code action.
 
 ### Wrong Interpreter Selected
 
@@ -275,4 +275,4 @@ _For more information on Pylance settings and customization, refer to the **[Pyl
 
 _This document was generated with the assistance of AI and has been reviewed by humans for accuracy and completeness._
 
-Last content update aligned with [Pylance 2026.4.1](https://github.com/microsoft/pylance-release/blob/8095001387e5aa5295b9f6070b97989693de9988/CHANGELOG.md#202641-23-september-2026-release).
+Last content update aligned with [Pylance 2026.4.102](https://github.com/microsoft/pylance-release/blob/fcc2bdc9c3ccae39c2066434b0868ba521d5fe40/CHANGELOG.md#20264102-23-november-2026-prerelease).

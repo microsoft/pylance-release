@@ -65,6 +65,8 @@ If the user only describes a symptom, Copilot should run [Standard Diagnosis Loo
 
 These tools use Pylance's current workspace and environment, but tool output can differ from the editor's.
 
+Running Python code, debugging, capturing profiles, managing Python installations, and listing installed modules require a trusted local Windows workspace with VS Code's AI features enabled.
+
 ---
 
 ## Standard Diagnosis Loop
@@ -172,6 +174,17 @@ Each refactoring takes a single `fileUri` and an optional `mode`:
 
 For multi-file cleanup, iterate `pylanceWorkspaceUserFiles`, call `pylanceInvokeRefactoring` per file, save each file, and then re-run `pylanceLSP` `workspace/diagnostic` to confirm.
 
+To make encodings explicit in a file, call `pylanceInvokeRefactoring` with `source.explicitUtf8Encoding` or `source.explicitLocaleEncoding`. Choose UTF-8 or the platform locale for eligible text-I/O calls with omitted or `None` encodings. The locale action requires a configured Python version of 3.11 or later.
+
+`source.convertToLazyImports` converts eligible imports throughout a file. It uses `lazy import` syntax only when project metadata (or inline script metadata, when present) establishes Python 3.15 or later as the minimum; otherwise it adds or updates `__lazy_modules__`.
+
+For one call or import, replace the `source.` prefix in these action names with `refactor.rewrite.` and provide a zero-based LSP `range`.
+
+With Python 3.15 or later configured, VS Code also offers these editor refactorings:
+
+- **Convert to sentinel**: place the cursor on an eligible `MISSING = object()` assignment in a regular `.py` file. The action replaces `object()` with a named `sentinel(...)` for markers checked with `is` or `is not`.
+- **Preview migration to comprehension unpacking**: place the cursor on `sum` in an eligible list-flattening call such as `sum(groups, [])` to preview an unpacking comprehension such as `[*group for group in groups]`. This migration can change runtime behavior. Review the before/after preview and warning before choosing **Apply migration**.
+
 ### Resolve Type Errors
 
 1. Get the exact diagnostic with `pylanceLSP` `textDocument/diagnostic`. Note the rule name (for example `reportArgumentType`).
@@ -200,15 +213,40 @@ Static analysis is necessary but not sufficient. When a type error or unresolved
 
 A common pattern: `pylanceLSP` says a value is `Optional[int]` and you do not believe it. Run a `pylanceRunCodeSnippet` that imports the module and prints `type(...)` to confirm. If runtime disagrees with static, the fix is usually a missing annotation, a missing stub, or a shadowing import &mdash; not a Pylance bug.
 
+For a one-call check of a running process that already exposes a debugpy endpoint, call `pylancePythonDebug` with `action: "inspect"`:
+
+```json
+{
+    "workspaceRoot": "file:///c:/path/to/workspace",
+    "action": "inspect",
+    "port": 5678,
+    "frame": {
+        "name": "worker"
+    },
+    "expressions": [
+        {
+            "name": "count",
+            "expression": "len(items)"
+        }
+    ]
+}
+```
+
+Use the target's port and exact frame name. Add `frame.filePath` or `frame.line` if needed to select one frame, and `threadId` when several threads are available. The tool pauses the target, evaluates the named expressions, and attempts to detach before returning without terminating it. Check `ok`, `results`, and `cleanup` for failures. Expressions can have side effects; do not use an endpoint owned by another debugger.
+
 ### Investigate Slow Python Code
 
-Use `pylancePythonProfiling` and `pylancePythonProfileExplorer` to find where a representative script or module spends CPU time. Capturing a CPU profile requires Python 3.15.0b3 or later with `profiling.sampling` available in the selected interpreter.
+Use `pylancePythonProfiling` and `pylancePythonProfileExplorer` to find where a representative script or module spends time. Captures use blocking wall-time sampling and require a final Python 3.15 or later release with `profiling.sampling` available in the selected interpreter.
 
 1. Start a capture with `pylancePythonProfiling` (`action: "startCpu"`) for your script or module. Keep the returned `profilingSessionId`; use it with `action: "stopCpu"` to finish the capture and retrieve the saved artifact paths.
 2. Load the returned `cpu.metadata.json` with `pylancePythonProfileExplorer`, using `action: "loadCpuProfile"` and `filePath`. Keep the returned `profileId` for queries.
 3. Query `action: "query"`, `view: "functionStats"` with that `profileId`. Compare `selfTimeMs` (time in the function itself), `totalTimeMs` (including callees), and `observedEntries`. Set `sortBy: "observedEntries"` to investigate frequently observed work; use a row's `nodeId` with `view: "nodeContext"` to inspect a sampled caller path.
 
 `observedEntries` is not an exact call count: sampling can miss short calls and count resumptions as entries. You can inspect saved profiles without starting a new capture.
+
+To compare before/after captures, load each capture's `cpu.metadata.json` as above, keeping both `profileId` values in the same MCP session. Call `pylancePythonProfileExplorer` with `action: "compare"`, `baselineProfileId` set to the before handle, and `profileId` set to the after handle.
+
+Use captures of equivalent work with the same known sampling mode. Check each capture's `captureWarnings` and `captureStatistics` before interpreting the result; missing statistics mean capture quality is unknown. Deltas are candidate-minus-baseline sampled-time estimates, not measured speedup.
 
 ---
 
@@ -249,4 +287,4 @@ When in doubt, run `pylanceWorkspaceRoots` first to capture the canonical root U
 - [How to Use Type Narrowing](type-narrowing.md)
 - [How to Set Up a Python Monorepo with Pylance](monorepo-setup.md)
 
-Last content update aligned with [Pylance 2026.4.101](https://github.com/microsoft/pylance-release/blob/b946877fc1245510cdf55850546fc48cb44129fe/CHANGELOG.md#20264101-15-october-2026-prerelease).
+Last content update aligned with [Pylance 2026.4.102](https://github.com/microsoft/pylance-release/blob/fcc2bdc9c3ccae39c2066434b0868ba521d5fe40/CHANGELOG.md#20264102-23-november-2026-prerelease).

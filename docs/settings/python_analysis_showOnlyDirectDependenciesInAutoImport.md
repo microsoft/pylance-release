@@ -2,7 +2,7 @@
 
 ## What It Does
 
-When enabled, Pylance filters auto-import completion suggestions to show only packages declared as direct dependencies in your project's `requirements.txt` or `pyproject.toml`. This reduces noise from transitive dependencies and keeps completion lists focused on packages you actually use.
+When enabled, Pylance filters third-party auto-import completion suggestions using the direct dependencies in your project's `requirements.txt` or `pyproject.toml`. This reduces noise from transitive dependencies and keeps completion lists focused on packages you actually use.
 
 This setting affects **auto-import completions only** — the symbols that appear in the completion list with an import icon. The **"Add import" code action** (light bulb / Ctrl+.) continues to show all possible imports regardless of this setting.
 
@@ -22,7 +22,7 @@ Pylance reads the following files in your workspace root:
 
 Distribution names are automatically mapped to top-level module names (e.g., `scikit-learn` → `sklearn`, `Pillow` → `PIL`).
 
-If neither file exists, third-party auto-import completions are filtered out. Set this option to `false` to show them without declaring dependencies.
+If neither file exists, third-party auto-import completions are filtered out except for the workspace editable installs described below. Set this option to `false` to show them without declaring dependencies.
 
 ## Language Server Mode Defaults
 
@@ -36,7 +36,7 @@ In `full` mode, this setting is enabled by default to improve the relevance of a
 
 ## Editable Installs
 
-Path-based `.pth` editable installs, including Poetry's default `.pth` file pointing to the project, can be treated as third-party packages by this filter, even when their source files are inside your workspace. If a package is not recognized as a direct dependency, its symbols can be omitted from auto-import completion suggestions.
+Recognized editable installs whose source files are inside your workspace remain available in auto-import completions when [`python.analysis.enableEditableInstalls`](python_analysis_enableEditableInstalls.md) is enabled, even if they are not listed as direct dependencies. This includes path-based `.pth` installs such as Poetry's.
 
 This is completion filtering, not an import-resolution failure: Pylance can still resolve imports through the `.pth` path. The **"Add import" code action** is not filtered by this setting.
 
@@ -77,7 +77,7 @@ Auto-import completions will suggest symbols from `flask`, `requests`, the stand
 ## When to Disable
 
 - Your project intentionally imports from transitive dependencies (e.g., `werkzeug` utilities in a Flask project).
-- You want auto-import completions from editable packages that are not recognized as direct dependencies.
+- You want auto-import completions from editable packages outside the workspace that are not recognized as direct dependencies.
 - You don't maintain a `requirements.txt` or `pyproject.toml` and want all installed packages available.
 
 ## Related Settings
@@ -90,4 +90,4 @@ Auto-import completions will suggest symbols from `flask`, `requests`, the stand
 
 _This document was generated with the assistance of AI and has been reviewed by humans for accuracy and completeness._
 
-Last content update aligned with [Pylance 2026.4.1](https://github.com/microsoft/pylance-release/blob/8095001387e5aa5295b9f6070b97989693de9988/CHANGELOG.md#202641-23-september-2026-release).
+Last content update aligned with [Pylance 2026.4.102](https://github.com/microsoft/pylance-release/blob/fcc2bdc9c3ccae39c2066434b0868ba521d5fe40/CHANGELOG.md#20264102-23-november-2026-prerelease).
