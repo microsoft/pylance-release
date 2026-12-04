@@ -56,7 +56,7 @@ When you change the `python.analysis.languageServerMode` setting, Pylance automa
 
 - **[`python.analysis.autoImportCompletions`](python_analysis_autoImportCompletions.md)**: Controls the offering of auto-imports in completions. Enabled in `full` mode to provide a richer development experience.
 
-- **[`python.analysis.showOnlyDirectDependenciesInAutoImport`](python_analysis_showOnlyDirectDependenciesInAutoImport.md)**: Enabled by default in `full` mode to limit third-party auto-import completions to recognized direct dependencies. This can also filter out editable packages installed through path-based `.pth` files, even when their source is in the workspace. Explicitly set it to `false` to disable this filter while keeping `full` mode; see [Editable Installs](python_analysis_showOnlyDirectDependenciesInAutoImport.md#editable-installs) for an example. Import resolution and the "Add import" code action are not affected by this filter.
+- **[`python.analysis.showOnlyDirectDependenciesInAutoImport`](python_analysis_showOnlyDirectDependenciesInAutoImport.md)**: Enabled by default in `full` mode to limit third-party auto-import completions to recognized direct dependencies. Recognized editable packages inside your workspace stay available when `python.analysis.enableEditableInstalls` is enabled. Explicitly set it to `false` to disable this filter while keeping `full` mode; see [Editable Installs](python_analysis_showOnlyDirectDependenciesInAutoImport.md#editable-installs) for an example. Import resolution and the "Add import" code action are not affected by this filter.
 
 - **[`python.analysis.userFileIndexingLimit`](python_analysis_userFileIndexingLimit.md)**: Limits the number of user files indexed in the workspace. In `full` mode, there is no limit (`-1`), allowing comprehensive indexing of all files.
 
@@ -157,4 +157,4 @@ _For more information on Pylance settings and customization, refer to the **[Pyl
 
 _This document was generated with the assistance of AI and has been reviewed by humans for accuracy and completeness._
 
-Last content update aligned with [Pylance 2026.4.1](https://github.com/microsoft/pylance-release/blob/8095001387e5aa5295b9f6070b97989693de9988/CHANGELOG.md#202641-23-september-2026-release).
+Last content update aligned with [Pylance 2026.4.102](https://github.com/microsoft/pylance-release/blob/fcc2bdc9c3ccae39c2066434b0868ba521d5fe40/CHANGELOG.md#20264102-23-november-2026-prerelease).

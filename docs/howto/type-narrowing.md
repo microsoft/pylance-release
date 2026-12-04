@@ -235,7 +235,7 @@ def process(val: str | None):
 
 ### Narrowing in closures depends on mutation
 
-Pyright retains narrowing for variables captured by closures **if** it can prove the variable is not reassigned after the closure is defined and does not use a `nonlocal` or `global` binding. If either condition is violated, the narrowed type is lost:
+Pyright retains narrowing for variables captured by closures **if** it can prove the variable is not reassigned after the closure is defined and does not use a `global` binding. Read-only `nonlocal` declarations can retain narrowing, but writes or deletions from another scope can prevent it:
 
 ```python
 def process(val: str | None):
@@ -324,4 +324,4 @@ See [How to Gradually Adopt Strict Type Checking](gradual-strict-adoption.md) fo
 
 _This document was generated with the assistance of AI and has been reviewed by humans for accuracy and completeness._
 
-Last content update aligned with [Pylance 2026.4.1](https://github.com/microsoft/pylance-release/blob/8095001387e5aa5295b9f6070b97989693de9988/CHANGELOG.md#202641-23-september-2026-release).
+Last content update aligned with [Pylance 2026.4.102](https://github.com/microsoft/pylance-release/blob/fcc2bdc9c3ccae39c2066434b0868ba521d5fe40/CHANGELOG.md#20264102-23-november-2026-prerelease).

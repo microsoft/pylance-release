@@ -190,7 +190,7 @@ Without indexing, Pylance only knows about symbols from files it has already ope
 
 ### Fixes
 
-1. **Show only direct dependencies** — enable [`showOnlyDirectDependenciesInAutoImport`](../settings/python_analysis_showOnlyDirectDependenciesInAutoImport.md) to limit auto-import completions to packages declared in `requirements.txt` or `pyproject.toml`:
+1. **Show only direct dependencies** — enable [`showOnlyDirectDependenciesInAutoImport`](../settings/python_analysis_showOnlyDirectDependenciesInAutoImport.md) to limit third-party auto-import completions to packages declared in `requirements.txt` or `pyproject.toml`, while keeping recognized editable packages inside your workspace when `python.analysis.enableEditableInstalls` is enabled:
 
     ```json
     {
@@ -333,4 +333,4 @@ This is the default behavior. Pylance generates `from module import name` style 
 
 _This document was generated with the assistance of AI and has been reviewed by humans for accuracy and completeness._
 
-Last content update aligned with [Pylance 2026.4.100](https://github.com/microsoft/pylance-release/blob/c7d6efcb25c68381cc542a088d218608f6d87761/CHANGELOG.md#20264100-9-october-2026-prerelease).
+Last content update aligned with [Pylance 2026.4.102](https://github.com/microsoft/pylance-release/blob/fcc2bdc9c3ccae39c2066434b0868ba521d5fe40/CHANGELOG.md#20264102-23-november-2026-prerelease).
