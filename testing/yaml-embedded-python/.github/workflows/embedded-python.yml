@@ -1,0 +1,22 @@
+name: Embedded Python editor fixture
+
+'on': workflow_dispatch
+
+jobs:
+  editor-fixture:
+    if: ${{ false }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Python type checking
+        shell: python
+        run: |
+          count: int = "three"
+          print(count)
+      - name: Independent Python block
+        shell: python3 {0}
+        run: |
+          print(count)
+      - name: Bash is not Python
+        shell: bash
+        run: |
+          echo "This stays shell"

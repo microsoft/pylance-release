@@ -1,0 +1,5 @@
+{
+    "python.analysis.supportYamlEmbeddedPython": true,
+    "python.analysis.yamlEmbeddedPythonKeys": ["python"],
+    "python.analysis.typeCheckingMode": "basic"
+}
