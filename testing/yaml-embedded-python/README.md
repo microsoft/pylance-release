@@ -1,6 +1,6 @@
 # Embedded Python in YAML
 
-Open this directory as its own VS Code workspace so `.vscode/settings.json` applies without changing the rest of `testing/single`. Use a Pylance build that includes [microsoft/pyrx#10290](https://github.com/microsoft/pyrx/pull/10290). Open `warmup.py` first to activate Pylance, then open the YAML files below. These are editor fixtures; do not run them as pipelines.
+Open this directory as its own VS Code workspace so `.vscode/settings.json` applies without changing the other workspaces under `testing`. Use a Pylance build that includes [microsoft/pyrx#10290](https://github.com/microsoft/pyrx/pull/10290). Open `warmup.py` first to activate Pylance, then open the YAML files below. These are editor fixtures; do not run them as pipelines.
 
 | File | Expected Pylance behavior |
 | --- | --- |
