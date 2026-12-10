@@ -139,7 +139,7 @@ These opportunities cover common Pylance configuration and language-server workl
 
 ### Selected optimization: memoized module resolution
 
-Repeated module lookups can repeatedly probe the same filesystem paths. The fixture in [`testing/performance/lookup_cache.py`](../../testing/performance/lookup_cache.py) demonstrates an `lru_cache` wrapper for successful and failed resolution results. The corresponding unit tests verify both cache reuse and invalidation after a workspace change.
+Repeated module lookups can repeatedly probe the same filesystem paths. The fixture in [`testing/performance/lookup_cache.py`](../../testing/performance/lookup_cache.py) demonstrates an `lru_cache` wrapper for successful and failed resolution results. The corresponding unit tests verify cache reuse and invalidation after a workspace change.
 
 Clear cached resolutions when search roots or relevant files change. For a Pylance implementation, invalidation must be tied to configuration changes and file-watcher events rather than a manual test helper.
 
