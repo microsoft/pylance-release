@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026.4.103 (11 December 2026) PreRelease
+
+Notable changes:
+
+-   Update Pyright to 1.1.415
+
 ## 2026.4.102 (23 November 2026) PreRelease
 
 Notable changes:
